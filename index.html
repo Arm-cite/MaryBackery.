@@ -1,1 +1,727 @@
 # MaryBackery.
+
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mary-Bakery | Luxury Cake Magazine</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --cream: #F3E8D9;
+  --ivory: #FFFDF9;
+  --cherry: #6B302F;
+  --brown: #49332D;
+  --muted: #9B8172;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--ivory);
+  color: var(--brown);
+  font-family: 'DM Sans', sans-serif;
+}
+
+button { cursor: pointer; font: inherit; }
+
+header {
+  background: var(--cream);
+  padding: 22px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #dfcdb9;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 29px;
+  color: var(--cherry);
+  letter-spacing: 2px;
+}
+
+.logo small {
+  display: block;
+  font: 9px 'DM Sans';
+  letter-spacing: 4px;
+  text-align: center;
+  margin-top: 3px;
+}
+
+.languages { display: flex; gap: 7px; }
+
+.languages button {
+  background: transparent;
+  border: 1px solid #bda99a;
+  color: var(--cherry);
+  padding: 8px 12px;
+  font-size: 11px;
+}
+
+.languages button.active {
+  background: var(--cherry);
+  color: white;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 35px;
+  padding: 18px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+nav a {
+  color: var(--brown);
+  text-decoration: none;
+}
+
+.hero {
+  min-height: 570px;
+  background:
+    linear-gradient(90deg, rgba(30,18,15,.55), rgba(30,18,15,.05)),
+    url('images/hero.jpg') center/cover;
+  display: flex;
+  align-items: center;
+  padding: 8%;
+  color: white;
+}
+
+.hero-content { max-width: 600px; }
+
+.eyebrow {
+  letter-spacing: 4px;
+  font-size: 11px;
+  margin-bottom: 24px;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(48px, 7vw, 85px);
+  font-weight: 400;
+  line-height: 1.08;
+  margin-bottom: 25px;
+}
+
+.hero p {
+  font-size: 14px;
+  line-height: 1.9;
+  max-width: 410px;
+}
+
+.hero a {
+  display: inline-block;
+  margin-top: 32px;
+  background: var(--cream);
+  color: var(--cherry);
+  padding: 16px 27px;
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.discount {
+  background: var(--cherry);
+  color: white;
+  padding: 30px 15px;
+  text-align: center;
+}
+
+.discount h2 {
+  font: 38px 'Playfair Display', serif;
+  margin-bottom: 8px;
+}
+
+.discount p {
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.discount strong { color: #F3D9B9; }
+
+.section {
+  padding: 85px 7%;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.section-heading span {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 4px;
+}
+
+.section-heading h2 {
+  font: 43px 'Playfair Display', serif;
+  color: var(--cherry);
+  margin: 13px 0;
+}
+
+.section-heading p {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.carousel-wrap { position: relative; }
+
+.cake-carousel {
+  display: flex;
+  gap: 22px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding: 5px 2px 20px;
+}
+
+.cake-carousel::-webkit-scrollbar { display: none; }
+
+.cake-card {
+  flex: 0 0 calc(33.333% - 15px);
+  min-width: 245px;
+  background: var(--cream);
+  border: 1px solid #eadbca;
+  cursor: pointer;
+  transition: transform .35s;
+}
+
+.cake-card:hover { transform: translateY(-8px); }
+
+.cake-card img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  display: block;
+}
+
+.cake-info { padding: 22px; }
+
+.cake-info small {
+  color: var(--muted);
+  letter-spacing: 2px;
+  font-size: 9px;
+  text-transform: uppercase;
+}
+
+.cake-info h3 {
+  font: 24px 'Playfair Display', serif;
+  color: var(--cherry);
+  margin: 10px 0;
+}
+
+.cake-info p {
+  font-size: 12px;
+  color: #806D61;
+}
+
+.view {
+  display: block;
+  margin-top: 18px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--cherry);
+}
+
+.carousel-controls {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.carousel-controls button {
+  background: transparent;
+  border: 1px solid var(--cherry);
+  color: var(--cherry);
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+}
+
+.about {
+  background: var(--cream);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 60px;
+}
+
+.about img {
+  width: 100%;
+  height: 440px;
+  object-fit: cover;
+}
+
+.about h2 {
+  font: 46px 'Playfair Display', serif;
+  color: var(--cherry);
+  margin: 18px 0;
+}
+
+.about p {
+  font-size: 14px;
+  line-height: 2;
+  color: #776359;
+}
+
+.quote {
+  text-align: center;
+  padding: 90px 15px;
+}
+
+.quote p {
+  font: italic 32px 'Playfair Display', serif;
+  color: var(--cherry);
+  max-width: 700px;
+  margin: auto;
+  line-height: 1.5;
+}
+
+footer {
+  background: var(--cherry);
+  color: white;
+  text-align: center;
+  padding: 45px 15px;
+}
+
+footer h2 {
+  font: 32px 'Playfair Display', serif;
+  margin-bottom: 12px;
+}
+
+footer p {
+  font-size: 11px;
+  letter-spacing: 2px;
+  opacity: .8;
+}
+
+/* POPUP */
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(30,20,17,.85);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal.open { display: flex; }
+
+.modal-content {
+  background: var(--ivory);
+  max-width: 850px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-content img {
+  width: 100%;
+  height: 100%;
+  min-height: 400px;
+  object-fit: cover;
+}
+
+.modal-text {
+  padding: 50px 35px;
+  align-self: center;
+}
+
+.modal-text small {
+  color: var(--muted);
+  letter-spacing: 3px;
+}
+
+.modal-text h2 {
+  font: 35px 'Playfair Display', serif;
+  color: var(--cherry);
+  margin: 18px 0;
+}
+
+.modal-text p {
+  font-size: 13px;
+  line-height: 2;
+  color: #806D61;
+}
+
+.close {
+  position: absolute;
+  right: 15px;
+  top: 10px;
+  border: none;
+  background: var(--ivory);
+  color: var(--cherry);
+  font-size: 28px;
+  width: 38px;
+  height: 38px;
+  z-index: 2;
+}
+
+@media(max-width:700px) {
+  header { padding: 18px 4%; flex-wrap: wrap; gap: 15px; }
+  .logo { font-size: 23px; }
+  nav { gap: 15px; font-size: 9px; flex-wrap: wrap; }
+  .hero { min-height: 480px; }
+  .section { padding: 65px 5%; }
+  .section-heading h2 { font-size: 34px; }
+  .cake-card { flex-basis: 82%; }
+  .about { grid-template-columns: 1fr; gap: 30px; }
+  .about img { height: 300px; }
+  .modal-content { grid-template-columns: 1fr; }
+  .modal-content img { height: 280px; min-height: 0; }
+  .modal-text { padding: 30px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    MARY-BAKERY
+    <small>THE ART OF SWEETNESS</small>
+  </div>
+
+  <div class="languages">
+    <button class="active" onclick="setLanguage('hy',this)">HY</button>
+    <button onclick="setLanguage('ru',this)">RU</button>
+    <button onclick="setLanguage('en',this)">EN</button>
+  </div>
+</header>
+
+<nav>
+  <a href="#home" data-i="home">Գլխավոր</a>
+  <a href="#cakes" data-i="collection">Տորթեր</a>
+  <a href="#about" data-i="about">Մեր մասին</a>
+  <a href="#contact" data-i="contact">Կապ</a>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow" data-i="eyebrow">LUXURY BAKERY MAGAZINE</div>
+    <h1 data-i="heroTitle">Քաղցրության արվեստը</h1>
+    <p data-i="heroDesc">Յուրաքանչյուր տորթ փոքրիկ արվեստի գործ է՝ ստեղծված սիրով, նրբությամբ և լավագույն բաղադրիչներով։</p>
+    <a href="#cakes" data-i="heroButton">ԲԱՑԱՀԱՅՏԵԼ ՏՈՐԹԵՐԸ</a>
+  </div>
+</section>
+
+<section class="discount">
+  <h2>25% OFF</h2>
+  <p data-i="discountText">SPECIAL DECEMBER OFFER · UNTIL DECEMBER 31, 2026</p>
+  <p style="margin-top:10px" data-i="discountSub">A LITTLE MORE SWEETNESS, A LITTLE MORE MAGIC.</p>
+</section>
+
+<section class="section" id="cakes">
+  <div class="section-heading">
+    <span data-i="collectionEyebrow">OUR SIGNATURE COLLECTION</span>
+    <h2 data-i="collectionTitle">Մեր հրաշալի տորթերը</h2>
+    <p data-i="collectionDesc">Բացահայտեք մեր քաղցր ստեղծագործությունները</p>
+  </div>
+
+  <div class="carousel-wrap">
+    <div class="cake-carousel" id="carousel">
+
+      <article class="cake-card" onclick="openCake(0)">
+        <img src="images/chocolate.jpg" alt="Chocolate cake">
+        <div class="cake-info">
+          <small data-i="typeChocolate">CHOCOLATE COLLECTION</small>
+          <h3 data-cake-name="0">Շոկոլադե երազանք</h3>
+          <p data-i="cardDesc">Նրբագեղ և հարուստ համ</p>
+          <span class="view" data-i="view">VIEW DETAILS ↗</span>
+        </div>
+      </article>
+
+      <article class="cake-card" onclick="openCake(1)">
+        <img src="images/cherry.jpg" alt="Cherry cake">
+        <div class="cake-info">
+          <small data-i="typeCherry">CHERRY COLLECTION</small>
+          <h3 data-cake-name="1">Բալի համով տորթ</h3>
+          <p data-i="cardDesc">Նրբագեղ և հարուստ համ</p>
+          <span class="view" data-i="view">VIEW DETAILS ↗</span>
+        </div>
+      </article>
+
+      <article class="cake-card" onclick="openCake(2)">
+        <img src="images/strawberry.jpg" alt="Strawberry cake">
+        <div class="cake-info">
+          <small data-i="typeFruit">FRUIT COLLECTION</small>
+          <h3 data-cake-name="2">Ելակով տորթ</h3>
+          <p data-i="cardDesc">Նրբագեղ և հարուստ համ</p>
+          <span class="view" data-i="view">VIEW DETAILS ↗</span>
+        </div>
+      </article>
+
+      <article class="cake-card" onclick="openCake(3)">
+        <img src="images/vanilla.jpg" alt="Vanilla cake">
+        <div class="cake-info">
+          <small data-i="typeClassic">CLASSIC COLLECTION</small>
+          <h3 data-cake-name="3">Վանիլային նրբություն</h3>
+          <p data-i="cardDesc">Նրբագեղ և հարուստ համ</p>
+          <span class="view" data-i="view">VIEW DETAILS ↗</span>
+        </div>
+      </article>
+
+      <article class="cake-card" onclick="openCake(4)">
+        <img src="images/raspberry.jpg" alt="Raspberry cake">
+        <div class="cake-info">
+          <small data-i="typeFruit">FRUIT COLLECTION</small>
+          <h3 data-cake-name="4">Ազնվամորու տորթ</h3>
+          <p data-i="cardDesc">Նրբագեղ և հարուստ համ</p>
+          <span class="view" data-i="view">VIEW DETAILS ↗</span>
+        </div>
+      </article>
+
+      <article class="cake-card" onclick="openCake(5)">
+        <img src="images/caramel.jpg" alt="Caramel cake">
+        <div class="cake-info">
+          <small data-i="typeClassic">CLASSIC COLLECTION</small>
+          <h3 data-cake-name="5">Կարամելային տորթ</h3>
+          <p data-i="cardDesc">Նրբագեղ և հարուստ համ</p>
+          <span class="view" data-i="view">VIEW DETAILS ↗</span>
+        </div>
+      </article>
+
+    </div>
+  </div>
+
+  <div class="carousel-controls">
+    <button onclick="moveCarousel(-1)" aria-label="Previous">←</button>
+    <button onclick="moveCarousel(1)" aria-label="Next">→</button>
+  </div>
+</section>
+
+<section class="section about" id="about">
+  <img src="images/bakery.jpg" alt="Mary Bakery">
+  <div>
+    <span class="eyebrow" style="color:var(--muted)" data-i="aboutEyebrow">OUR STORY</span>
+    <h2 data-i="aboutTitle">Ստեղծված սիրով</h2>
+    <p data-i="aboutDesc">Mary-Bakery-ն մի վայր է, որտեղ յուրաքանչյուր քաղցրավենիք պատմություն ունի։ Մենք հավատում ենք, որ գեղեցիկ դետալները, բարձրորակ բաղադրիչները և սերը ստեղծում են անմոռանալի համեր։</p>
+  </div>
+</section>
+
+<section class="quote">
+  <p data-i="quote">“A beautiful cake is a little piece of happiness.”</p>
+</section>
+
+<footer id="contact">
+  <h2>MARY-BAKERY</h2>
+  <p data-i="footerText">MADE WITH LOVE · SERVED WITH ELEGANCE</p>
+  <p style="margin-top:20px">© 2026 MARY-BAKERY</p>
+</footer>
+
+<!-- CAKE DETAILS POPUP -->
+
+<div class="modal" id="cakeModal" onclick="closeOutside(event)">
+  <div class="modal-content">
+    <button class="close" onclick="closeCake()">×</button>
+    <img id="modalImage" src="" alt="Cake details">
+    <div class="modal-text">
+      <small id="modalType"></small>
+      <h2 id="modalTitle"></h2>
+      <p id="modalDescription"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+const translations = {
+hy: {
+home:"Գլխավոր", collection:"Տորթեր", about:"Մեր մասին", contact:"Կապ",
+eyebrow:"ՇՔԵՂ ՀՐՈՒՇԱԿԱՐԱՆԻ ԱՄՍԱԳԻՐ",
+heroTitle:"Քաղցրության արվեստը",
+heroDesc:"Յուրաքանչյուր տորթ փոքրիկ արվեստի գործ է՝ ստեղծված սիրով, նրբությամբ և լավագույն բաղադրիչներով։",
+heroButton:"ԲԱՑԱՀԱՅՏԵԼ ՏՈՐԹԵՐԸ",
+discountText:"ԴԵԿՏԵՄԲԵՐՅԱՆ ՀԱՏՈՒԿ ԱՌԱՋԱՐԿ · ՄԻՆՉԵՎ ԴԵԿՏԵՄԲԵՐԻ 31, 2026",
+discountSub:"ԱՎԵԼԻ ՇԱՏ ՔԱՂՑՐՈՒԹՅՈՒՆ, ԱՎԵԼԻ ՇԱՏ ԿԱԽԱՐԴԱՆՔ",
+collectionEyebrow:"ՄԵՐ ՀԵՂԻՆԱԿԱՅԻՆ ՀԱՎԱՔԱԾՈՒՆ",
+collectionTitle:"Մեր հրաշալի տորթերը",
+collectionDesc:"Բացահայտեք մեր քաղցր ստեղծագործությունները",
+typeChocolate:"ՇՈԿՈԼԱԴԵ ՀԱՎԱՔԱԾՈՒ",
+typeCherry:"ԲԱԼԻ ՀԱՎԱՔԱԾՈՒ",
+typeFruit:"ՄՐԳԱՅԻՆ ՀԱՎԱՔԱԾՈՒ",
+typeClassic:"ԴԱՍԱԿԱՆ ՀԱՎԱՔԱԾՈՒ",
+cardDesc:"Նրբագեղ և հարուստ համ", view:"ԴԻՏԵԼ ՄԱՆՐԱՄԱՍՆԵՐԸ ↗",
+aboutEyebrow:"ՄԵՐ ՊԱՏՄՈՒԹՅՈՒՆԸ",
+aboutTitle:"Ստեղծված սիրով",
+aboutDesc:"Mary-Bakery-ն մի վայր է, որտեղ յուրաքանչյուր քաղցրավենիք պատմություն ունի։ Մենք հավատում ենք, որ գեղեցիկ դետալները, բարձրորակ բաղադրիչները և սերը ստեղծում են անմոռանալի համեր։",
+quote:"«Գեղեցիկ տորթը երջանկության մի փոքրիկ մասնիկ է»։",
+footerText:"ՍՏԵՂԾՎԱԾ ՍԻՐՈՎ · ՄԱՏՈՒՑՎԱԾ ՆՐԲՈՒԹՅԱՄԲ"
+},
+ru: {
+home:"Главная", collection:"Торты", about:"О нас", contact:"Контакты",
+eyebrow:"ЖУРНАЛ ЭЛИТНОЙ КОНДИТЕРСКОЙ",
+heroTitle:"Искусство сладости",
+heroDesc:"Каждый торт — маленькое произведение искусства, созданное с любовью, нежностью и лучшими ингредиентами.",
+heroButton:"ОТКРЫТЬ КОЛЛЕКЦИЮ",
+discountText:"СПЕЦИАЛЬНОЕ ДЕКАБРЬСКОЕ ПРЕДЛОЖЕНИЕ · ДО 31 ДЕКАБРЯ 2026",
+discountSub:"БОЛЬШЕ СЛАДОСТИ, БОЛЬШЕ ВОЛШЕБСТВА",
+collectionEyebrow:"НАША АВТОРСКАЯ КОЛЛЕКЦИЯ",
+collectionTitle:"Наши изысканные торты",
+collectionDesc:"Откройте для себя наши сладкие творения",
+typeChocolate:"ШОКОЛАДНАЯ КОЛЛЕКЦИЯ",
+typeCherry:"ВИШНЁВАЯ КОЛЛЕКЦИЯ",
+typeFruit:"ФРУКТОВАЯ КОЛЛЕКЦИЯ",
+typeClassic:"КЛАССИЧЕСКАЯ КОЛЛЕКЦИЯ",
+cardDesc:"Изысканный и насыщенный вкус", view:"СМОТРЕТЬ ↗",
+aboutEyebrow:"НАША ИСТОРИЯ",
+aboutTitle:"Создано с любовью",
+aboutDesc:"Mary-Bakery — это место, где у каждого десерта есть своя история. Мы верим, что красивые детали, качественные ингредиенты и любовь создают незабываемые вкусы.",
+quote:"«Красивый торт — это маленькая частичка счастья».",
+footerText:"СОЗДАНО С ЛЮБОВЬЮ · ПОДАНО С ЭЛЕГАНТНОСТЬЮ"
+},
+en: {
+home:"Home", collection:"Cakes", about:"About us", contact:"Contact",
+eyebrow:"LUXURY BAKERY MAGAZINE",
+heroTitle:"The Art of Sweetness",
+heroDesc:"Every cake is a little work of art, created with love, elegance and the finest ingredients.",
+heroButton:"DISCOVER THE COLLECTION",
+discountText:"SPECIAL DECEMBER OFFER · UNTIL DECEMBER 31, 2026",
+discountSub:"A LITTLE MORE SWEETNESS, A LITTLE MORE MAGIC",
+collectionEyebrow:"OUR SIGNATURE COLLECTION",
+collectionTitle:"Our Beautiful Cakes",
+collectionDesc:"Discover our sweet creations",
+typeChocolate:"CHOCOLATE COLLECTION",
+typeCherry:"CHERRY COLLECTION",
+typeFruit:"FRUIT COLLECTION",
+typeClassic:"CLASSIC COLLECTION",
+cardDesc:"An elegant and rich taste", view:"VIEW DETAILS ↗",
+aboutEyebrow:"OUR STORY",
+aboutTitle:"Made with Love",
+aboutDesc:"Mary-Bakery is a place where every dessert has a story. We believe that beautiful details, quality ingredients and love create unforgettable flavours.",
+quote:"“A beautiful cake is a little piece of happiness.”",
+footerText:"MADE WITH LOVE · SERVED WITH ELEGANCE"
+}
+};
+
+const cakes = [
+{
+image:"images/chocolate.jpg",
+type:["ՇՈԿՈԼԱԴԵ ՏՈՐԹ","ШОКОЛАДНЫЙ ТОРТ","CHOCOLATE CAKE"],
+name:["Շոկոլադե երազանք","Шоколадная мечта","Chocolate Dream"],
+description:[
+"Նուրբ շոկոլադե շերտեր՝ համադրված հարուստ կրեմի և կակաոյի նրբերանգների հետ։ Հիանալի ընտրություն շոկոլադի սիրահարների համար։",
+"Нежные шоколадные коржи с насыщенным кремом и нотками какао. Идеальный выбор для любителей шоколада.",
+"Delicate chocolate layers paired with rich cream and subtle cocoa notes. A perfect choice for chocolate lovers."
+]
+},
+{
+image:"images/cherry.jpg",
+type:["ԲԱԼՈՎ ՏՈՐԹ","ВИШНЁВЫЙ ТОРТ","CHERRY CAKE"],
+name:["Բալի համով տորթ","Вишнёвый торт","Cherry Delight"],
+description:[
+"Հյութալի բալ և նուրբ կրեմ՝ համադրված փափուկ բիսկվիթի հետ։ Քաղցրի և թեթև թթվության կատարյալ համադրություն։",
+"Сочная вишня и нежный крем в сочетании с мягким бисквитом. Идеальный баланс сладости и лёгкой кислинки.",
+"Juicy cherries and delicate cream meet soft sponge layers in a beautiful balance of sweetness and tartness."
+]
+},
+{
+image:"images/strawberry.jpg",
+type:["ԵԼԱԿՈՎ ՏՈՐԹ","КЛУБНИЧНЫЙ ТОРТ","STRAWBERRY CAKE"],
+name:["Ելակով տորթ","Клубничный торт","Strawberry Dream"],
+description:[
+"Թարմ ելակի բույր, թեթև կրեմ և փափուկ բիսկվիթ՝ ամառային նրբության զգացողությամբ։",
+"Аромат свежей клубники, лёгкий крем и нежный бисквит с летним настроением.",
+"Fresh strawberry notes, light cream and soft sponge create a delicate summer-inspired dessert."
+]
+},
+{
+image:"images/vanilla.jpg",
+type:["ՎԱՆԻԼԱՅԻՆ ՏՈՐԹ","ВАНИЛЬНЫЙ ТОРТ","VANILLA CAKE"],
+name:["Վանիլային նրբություն","Ванильная нежность","Vanilla Elegance"],
+description:[
+"Նրբագեղ վանիլային կրեմ՝ համադրված դասական փափուկ բիսկվիթի հետ։",
+"Изысканный ванильный крем в сочетании с классическим мягким бисквитом.",
+"Elegant vanilla cream paired with classic, soft sponge layers."
+]
+},
+{
+image:"images/raspberry.jpg",
+type:["ԱԶՆՎԱՄՈՐՈՒ ՏՈՐԹ","МАЛИНОВЫЙ ТОРТ","RASPBERRY CAKE"],
+name:["Ազնվամորու տորթ","Малиновый торт","Raspberry Romance"],
+description:[
+"Ազնվամորու թարմ համ և նուրբ կրեմ՝ վառ ու հավասարակշռված համադրությամբ։",
+"Яркий вкус малины и нежный крем создают гармоничное сочетание.",
+"Bright raspberry flavours and delicate cream create a beautifully balanced dessert."
+]
+},
+{
+image:"images/caramel.jpg",
+type:["ԿԱՐԱՄԵԼԱՅԻՆ ՏՈՐԹ","КАРАМЕЛЬНЫЙ ТОРТ","CARAMEL CAKE"],
+name:["Կարամելային տորթ","Карамельный торт","Caramel Bliss"],
+description:[
+"Ոսկեգույն կարամելի նրբերանգներ, փափուկ շերտեր և հարուստ կրեմ։",
+"Золотистые карамельные нотки, мягкие коржи и насыщенный крем.",
+"Golden caramel notes, soft layers and rich cream make this dessert irresistible."
+]
+}
+];
+
+let currentLanguage = "hy";
+
+function setLanguage(lang,button) {
+  currentLanguage = lang;
+  document.documentElement.lang = lang;
+  document.querySelectorAll('.languages button').forEach(b=>b.classList.remove('active'));
+  button.classList.add('active');
+
+  document.querySelectorAll('[data-i]').forEach(el=>{
+    const key = el.dataset.i;
+    if(translations[lang][key]) el.textContent=translations[lang][key];
+  });
+
+  document.querySelectorAll('[data-cake-name]').forEach(el=>{
+    el.textContent=cakes[Number(el.dataset.cakeName)].name[
+      lang==="hy"?0:lang==="ru"?1:2
+    ];
+  });
+}
+
+function openCake(index) {
+  const cake=cakes[index];
+  const i=currentLanguage==="hy"?0:currentLanguage==="ru"?1:2;
+
+  document.getElementById('modalImage').src=cake.image;
+  document.getElementById('modalType').textContent=cake.type[i];
+  document.getElementById('modalTitle').textContent=cake.name[i];
+  document.getElementById('modalDescription').textContent=cake.description[i];
+  document.getElementById('cakeModal').classList.add('open');
+  document.body.style.overflow="hidden";
+}
+
+function closeCake() {
+  document.getElementById('cakeModal').classList.remove('open');
+  document.body.style.overflow="";
+}
+
+function closeOutside(event) {
+  if(event.target.id==="cakeModal") closeCake();
+}
+
+function moveCarousel(direction) {
+  document.getElementById('carousel').scrollBy({
+    left:direction*350,
+    behavior:'smooth'
+  });
+}
+
+document.addEventListener('keydown',e=>{
+  if(e.key==="Escape") closeCake();
+});
+</script>
+
+</body>
+</html>
