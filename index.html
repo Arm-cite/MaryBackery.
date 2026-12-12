@@ -144,23 +144,6 @@ nav a:hover { color:var(--gold); }
   object-fit:cover;
 }
 
-.promo {
-  background:var(--cherry);
-  color:white;
-  text-align:center;
-  padding:27px 12px;
-  letter-spacing:3px;
-  font-size:11px;
-}
-
-.promo strong {
-  font-family:'Playfair Display',serif;
-  font-size:25px;
-  font-weight:400;
-  margin:0 12px;
-  color:#E8D5B5;
-}
-
 .collection {
   padding:100px 7%;
 }
@@ -217,18 +200,6 @@ nav a:hover { color:var(--gold); }
   transform:scale(1.06);
 }
 
-.sale-label {
-  position:absolute;
-  top:14px;
-  left:14px;
-  z-index:2;
-  background:var(--cherry);
-  color:white;
-  padding:8px 12px;
-  font-size:9px;
-  letter-spacing:1.5px;
-}
-
 .product-info {
   text-align:center;
   padding:17px 5px;
@@ -249,15 +220,24 @@ nav a:hover { color:var(--gold); }
 }
 
 .price {
-  font-size:14px;
-  color:var(--brown);
-  font-weight:500;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:10px;
+  margin-top:12px;
 }
 
-.price span {
-  color:var(--muted);
-  font-size:10px;
-  margin-left:3px;
+.old-price {
+  color:#A99B91;
+  text-decoration:line-through;
+  font-size:13px;
+  font-weight:300;
+}
+
+.new-price {
+  color:var(--cherry);
+  font-size:17px;
+  font-weight:600;
 }
 
 .view-link {
@@ -404,11 +384,15 @@ footer p {
 }
 
 .modal-price {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
   margin-top:22px;
-  color:var(--cherry);
-  font-size:18px;
-  font-weight:500;
 }
+
+.modal-price .old-price { font-size:16px; }
+.modal-price .new-price { font-size:23px; }
 
 .close {
   position:absolute;
@@ -502,7 +486,7 @@ footer p {
 
 <section class="hero">
   <div class="hero-text">
-    <small data-i="heroLabel">THE ART OF JAPANESE SWEETS</small>
+    <small data-i="heroLabel">ՃԱՊՈՆԱԿԱՆ ՔԱՂՑՐԱՎԵՆԻՔԻ ԱՐՎԵՍՏԸ</small>
     <h1 data-i="heroTitle">Քաղցրության նուրբ արվեստը</h1>
     <p data-i="heroText">
       Բացահայտեք մոչիի յուրահատուկ աշխարհը։
@@ -518,12 +502,6 @@ footer p {
     <img src="images/hero.jpg" alt="Mary Bakery Mochi">
   </div>
 </section>
-
-<div class="promo">
-  <span data-i="promoText">ՀԱՏՈՒԿ ԱՌԱՋԱՐԿ</span>
-  <strong data-i="promoTitle">SPECIAL PRICES</strong>
-  <span data-i="promoEnd">ԲԱՑԱՀԱՅՏԵՔ ՄԵՐ ՀԱՄԵՐԸ</span>
-</div>
 
 <section class="collection" id="collection">
   <div class="section-heading">
@@ -579,6 +557,7 @@ footer p {
   <div class="modal-content">
     <button class="close" onclick="closeProduct()">×</button>
     <img id="modalImage" src="" alt="Mochi">
+
     <div class="modal-info">
       <small id="modalType">SIGNATURE MOCHI</small>
       <h2 id="modalTitle"></h2>
@@ -592,15 +571,18 @@ footer p {
 let currentLanguage = "hy";
 let activeProductIndex = null;
 
+function getDiscountedPrice(price) {
+  if (price === 2000) return 1500;
+  if (price === 2500) return 1900;
+  if (price === 3000) return 2300;
+  return price;
+}
+
 const products = [
   {
     image:"images/blueberry.jpg",
     price:3000,
-    name:{
-      hy:"Հապալաս",
-      ru:"Черника",
-      en:"Blueberry"
-    },
+    name:{hy:"Հապալաս",ru:"Черника",en:"Blueberry"},
     description:{
       hy:"Նուրբ մոչի՝ հապալասի հարուստ հատապտղային համով։ Թեթև մրգային միջուկը և նուրբ բրնձային շերտը ստեղծում են թարմ, հավասարակշռված ու նրբագեղ համադրություն։",
       ru:"Нежное моти с насыщенным ягодным вкусом черники. Лёгкая фруктовая начинка и мягкое рисовое тесто создают свежее и гармоничное сочетание.",
@@ -610,11 +592,7 @@ const products = [
   {
     image:"images/orange.jpg",
     price:2000,
-    name:{
-      hy:"Նարինջ",
-      ru:"Апельсин",
-      en:"Orange"
-    },
+    name:{hy:"Նարինջ",ru:"Апельсин",en:"Orange"},
     description:{
       hy:"Արևոտ ցիտրուսային համ՝ նարնջի հաճելի բույրով և մեղմ քաղցրությամբ։ Թեթև ու թարմացնող ընտրություն՝ յուրաքանչյուր քաղցր պահի համար։",
       ru:"Солнечный цитрусовый вкус с приятным ароматом апельсина и мягкой сладостью. Лёгкий и освежающий десерт.",
@@ -624,11 +602,7 @@ const products = [
   {
     image:"images/caramel.jpg",
     price:2500,
-    name:{
-      hy:"Կարամել",
-      ru:"Карамель",
-      en:"Caramel"
-    },
+    name:{hy:"Կարամել",ru:"Карамель",en:"Caramel"},
     description:{
       hy:"Ոսկեգույն կարամելի հարուստ ու նուրբ համ՝ մեղմ քաղցրությամբ և յուղալի բնավորությամբ։ Իսկական հաճույք կարամելի սիրահարների համար։",
       ru:"Богатый и нежный вкус золотистой карамели с мягкой сладостью и сливочными нотами. Настоящее удовольствие для любителей карамели.",
@@ -638,11 +612,7 @@ const products = [
   {
     image:"images/frambini.jpg",
     price:3000,
-    name:{
-      hy:"Ֆրամբինի",
-      ru:"Фрамбини",
-      en:"Frambini"
-    },
+    name:{hy:"Ֆրամբինի",ru:"Фрамбини",en:"Frambini"},
     description:{
       hy:"Նրբագեղ հատապտղային համ՝ արտահայտիչ մրգային նոտաներով և նուրբ քաղցրությամբ։ Յուրահատուկ ընտրություն նրանց համար, ովքեր սիրում են առանձնահատուկ համեր։",
       ru:"Изысканный ягодный вкус с выразительными фруктовыми нотами и нежной сладостью. Особенный выбор для ценителей необычных десертов.",
@@ -652,11 +622,7 @@ const products = [
   {
     image:"images/oreo.jpg",
     price:2000,
-    name:{
-      hy:"Օրեո",
-      ru:"Орео",
-      en:"Oreo"
-    },
+    name:{hy:"Օրեո",ru:"Орео",en:"Oreo"},
     description:{
       hy:"Սիրված շոկոլադե թխվածքաբլիթի հարուստ համը՝ համադրված նուրբ ու փափուկ մոչիի հետ։ Խրթխրթան շոկոլադային նոտաներ և հաճելի քաղցրություն։",
       ru:"Любимый насыщенный вкус шоколадного печенья в сочетании с нежным и мягким моти. Шоколадные нотки и приятная сладость.",
@@ -666,11 +632,7 @@ const products = [
   {
     image:"images/mango-maracuya.jpg",
     price:2000,
-    name:{
-      hy:"Մանգո Մարակույա",
-      ru:"Манго Маракуйя",
-      en:"Mango Maracuja"
-    },
+    name:{hy:"Մանգո Մարակույա",ru:"Манго Маракуйя",en:"Mango Maracuja"},
     description:{
       hy:"Արևադարձային մանգոյի և մարակույայի վառ համադրություն։ Մրգային թարմությունը, թեթև թթվայնությունն ու քաղցրությունը ստեղծում են իսկական արևադարձային հաճույք։",
       ru:"Яркое сочетание тропического манго и маракуйи. Фруктовая свежесть, лёгкая кислинка и сладость создают настоящее тропическое удовольствие.",
@@ -680,11 +642,7 @@ const products = [
   {
     image:"images/nutella.jpg",
     price:2000,
-    name:{
-      hy:"Նուտելլա",
-      ru:"Нутелла",
-      en:"Nutella"
-    },
+    name:{hy:"Նուտելլա",ru:"Нутелла",en:"Nutella"},
     description:{
       hy:"Շոկոլադի և պնդուկի սիրված համադրությունը՝ նուրբ բրնձային խմորի մեջ։ Հարուստ, յուղալի և հաճելիորեն քաղցր միջուկ՝ իսկական շոկոլադային հաճույք։",
       ru:"Любимое сочетание шоколада и фундука в нежном рисовом тесте. Насыщенная, кремовая и приятно сладкая начинка.",
@@ -694,11 +652,7 @@ const products = [
   {
     image:"images/strawberry.jpg",
     price:2000,
-    name:{
-      hy:"Ելակ",
-      ru:"Клубника",
-      en:"Strawberry"
-    },
+    name:{hy:"Ելակ",ru:"Клубника",en:"Strawberry"},
     description:{
       hy:"Թարմ ելակի նուրբ բույրն ու մեղմ մրգային քաղցրությունը՝ փափուկ մոչիի մեջ։ Թեթև, նրբագեղ և հաճելիորեն թարմ համադրություն։",
       ru:"Нежный аромат свежей клубники и мягкая фруктовая сладость в воздушном моти. Лёгкое и изысканное сочетание.",
@@ -708,11 +662,7 @@ const products = [
   {
     image:"images/raspberry.jpg",
     price:2000,
-    name:{
-      hy:"Ազնվամորի",
-      ru:"Малина",
-      en:"Raspberry"
-    },
+    name:{hy:"Ազնվամորի",ru:"Малина",en:"Raspberry"},
     description:{
       hy:"Ազնվամորու արտահայտիչ հատապտղային համը՝ թեթև թթվայնությամբ և նուրբ քաղցրությամբ։ Թարմ ու հավասարակշռված ընտրություն։",
       ru:"Выразительный ягодный вкус малины с лёгкой кислинкой и нежной сладостью. Свежий и сбалансированный десерт.",
@@ -722,11 +672,7 @@ const products = [
   {
     image:"images/kinder.jpg",
     price:2000,
-    name:{
-      hy:"Կինդեր",
-      ru:"Киндер",
-      en:"Kinder"
-    },
+    name:{hy:"Կինդեր",ru:"Киндер",en:"Kinder"},
     description:{
       hy:"Կաթնային շոկոլադի և նուրբ կրեմի հաճելի համադրություն՝ մանկության քաղցր հիշողություններով։ Փափուկ, յուղալի և անչափ հաճելի։",
       ru:"Приятное сочетание молочного шоколада и нежного крема, напоминающее сладкие воспоминания детства.",
@@ -736,11 +682,7 @@ const products = [
   {
     image:"images/peanut.jpg",
     price:2500,
-    name:{
-      hy:"Գետնանուշ",
-      ru:"Арахис",
-      en:"Peanut"
-    },
+    name:{hy:"Գետնանուշ",ru:"Арахис",en:"Peanut"},
     description:{
       hy:"Գետնանուշի հարուստ ու տապակված բույրը՝ նուրբ, յուղալի միջուկով։ Խորը ընկուզային համ և հաճելի քաղցրություն՝ մեկ փոքրիկ մոչիի մեջ։",
       ru:"Насыщенный аромат жареного арахиса с нежной кремовой начинкой. Глубокий ореховый вкус и приятная сладость.",
@@ -750,11 +692,7 @@ const products = [
   {
     image:"images/pistachio.jpg",
     price:3000,
-    name:{
-      hy:"Պիստակ",
-      ru:"Фисташка",
-      en:"Pistachio"
-    },
+    name:{hy:"Պիստակ",ru:"Фисташка",en:"Pistachio"},
     description:{
       hy:"Պիստակի յուրահատուկ բույրն ու հարուստ ընկուզային համը՝ նուրբ մոչիի մեջ։ Նրբագեղ, յուղալի և առանձնահատուկ համ՝ իսկական գուրմանների համար։",
       ru:"Особенный аромат фисташки и насыщенный ореховый вкус в нежном моти. Изысканный и кремовый десерт для настоящих гурманов.",
@@ -764,11 +702,7 @@ const products = [
   {
     image:"images/hazelnut.jpg",
     price:2500,
-    name:{
-      hy:"Պնդուկ",
-      ru:"Фундук",
-      en:"Hazelnut"
-    },
+    name:{hy:"Պնդուկ",ru:"Фундук",en:"Hazelnut"},
     description:{
       hy:"Պնդուկի ջերմ ու հարուստ համը՝ նուրբ քաղցրությամբ և հաճելի ընկուզային բույրով։ Հավասարակշռված ու նրբագեղ համադրություն։",
       ru:"Тёплый и насыщенный вкус фундука с нежной сладостью и приятным ореховым ароматом.",
@@ -778,11 +712,7 @@ const products = [
   {
     image:"images/raffaello.jpg",
     price:2500,
-    name:{
-      hy:"Ռաֆֆաելլո",
-      ru:"Рафаэлло",
-      en:"Raffaello"
-    },
+    name:{hy:"Ռաֆֆաելլո",ru:"Рафаэлло",en:"Raffaello"},
     description:{
       hy:"Կոկոսի նուրբ բույր, սպիտակ շոկոլադի մեղմ քաղցրություն և ընկուզային նոտաներ։ Նրբագեղ համադրություն՝ ոգեշնչված սիրված Raffaello քաղցրավենիքից։",
       ru:"Нежный аромат кокоса, мягкая сладость белого шоколада и ореховые нотки. Изысканное сочетание в стиле любимого десерта Raffaello.",
@@ -792,11 +722,7 @@ const products = [
   {
     image:"images/coffee.jpg",
     price:2000,
-    name:{
-      hy:"Սուրճ",
-      ru:"Кофе",
-      en:"Coffee"
-    },
+    name:{hy:"Սուրճ",ru:"Кофе",en:"Coffee"},
     description:{
       hy:"Սուրճի հարուստ բույրն ու խորը համը՝ նուրբ քաղցրության հետ։ Նրբագեղ ու հավասարակշռված ընտրություն սուրճի իսկական սիրահարների համար։",
       ru:"Насыщенный аромат и глубокий вкус кофе в сочетании с нежной сладостью. Изысканный выбор для настоящих любителей кофе.",
@@ -806,11 +732,7 @@ const products = [
   {
     image:"images/lemon.jpg",
     price:2000,
-    name:{
-      hy:"Կիտրոն",
-      ru:"Лимон",
-      en:"Lemon"
-    },
+    name:{hy:"Կիտրոն",ru:"Лимон",en:"Lemon"},
     description:{
       hy:"Կիտրոնի թարմ ցիտրուսային նոտաներ՝ մեղմ քաղցրությամբ և հաճելի թեթև թթվայնությամբ։ Թարմացնող համ՝ յուրաքանչյուր կծումի մեջ։",
       ru:"Свежие цитрусовые ноты лимона с мягкой сладостью и приятной лёгкой кислинкой. Освежающий вкус в каждом кусочке.",
@@ -829,9 +751,6 @@ const translations = {
     heroTitle:"Քաղցրության նուրբ արվեստը",
     heroText:"Բացահայտեք մոչիի յուրահատուկ աշխարհը։ Նուրբ հյուսվածք, հարուստ միջուկներ և անմոռանալի համեր՝ ստեղծված ձեր ամենաքաղցր պահերի համար։",
     heroButton:"ԲԱՑԱՀԱՅՏԵԼ ՀԱՄԵՐԸ",
-    promoText:"ՀԱՏՈՒԿ ԱՌԱՋԱՐԿ",
-    promoTitle:"ՀԱՏՈՒԿ ԳՆԵՐ",
-    promoEnd:"ԲԱՑԱՀԱՅՏԵՔ ՄԵՐ ՀԱՄԵՐԸ",
     collectionLabel:"ՄԵՐ ԲԱՑԱՌԻԿ ՀԱՎԱՔԱԾՈՒՆ",
     collectionTitle:"Մոչիի բացառիկ հավաքածու",
     collectionText:"Յուրաքանչյուր համ՝ փոքրիկ հաճույք, յուրաքանչյուր կտոր՝ քաղցր հիշողություն։",
@@ -842,7 +761,6 @@ const translations = {
     footerText:"Քաղցրության արվեստը",
     contactText:"Կապ մեզ հետ",
     signature:"ՀԱՏՈՒԿ ՄՈՉԻ",
-    priceLabel:"Հատուկ գին",
     discover:"ԴԻՏԵԼ"
   },
   ru:{
@@ -854,9 +772,6 @@ const translations = {
     heroTitle:"Искусство сладкого удовольствия",
     heroText:"Откройте для себя особенный мир моти. Нежная текстура, насыщенные начинки и незабываемые вкусы для ваших сладких моментов.",
     heroButton:"ОТКРЫТЬ ВКУСЫ",
-    promoText:"СПЕЦИАЛЬНОЕ ПРЕДЛОЖЕНИЕ",
-    promoTitle:"ОСОБЫЕ ЦЕНЫ",
-    promoEnd:"ОТКРОЙТЕ НАШИ ВКУСЫ",
     collectionLabel:"НАША ОСОБАЯ КОЛЛЕКЦИЯ",
     collectionTitle:"Коллекция моти",
     collectionText:"Каждый вкус — маленькое удовольствие, каждый кусочек — сладкое воспоминание.",
@@ -867,7 +782,6 @@ const translations = {
     footerText:"Искусство сладости",
     contactText:"Свяжитесь с нами",
     signature:"ОСОБОЕ МОТИ",
-    priceLabel:"Специальная цена",
     discover:"СМОТРЕТЬ"
   },
   en:{
@@ -879,9 +793,6 @@ const translations = {
     heroTitle:"The Art of Sweet Indulgence",
     heroText:"Discover the beautiful world of mochi. Delicate textures, rich fillings and unforgettable flavours, created for your sweetest moments.",
     heroButton:"EXPLORE THE FLAVOURS",
-    promoText:"SPECIAL OFFER",
-    promoTitle:"SPECIAL PRICES",
-    promoEnd:"DISCOVER OUR FLAVOURS",
     collectionLabel:"OUR SIGNATURE COLLECTION",
     collectionTitle:"The Mochi Collection",
     collectionText:"Every flavour is a little pleasure. Every bite, a sweet memory.",
@@ -892,7 +803,6 @@ const translations = {
     footerText:"The Art of Sweetness",
     contactText:"Get in touch",
     signature:"SIGNATURE MOCHI",
-    priceLabel:"Special price",
     discover:"DISCOVER"
   }
 };
@@ -901,20 +811,29 @@ function renderProducts(){
   const lang = currentLanguage;
   const grid = document.getElementById("productGrid");
 
-  grid.innerHTML = products.map((product,index)=>`
-    <article class="product-card" onclick="openProduct(${index})">
-      <div class="product-image">
-        <span class="sale-label">${translations[lang].priceLabel}</span>
-        <img src="${product.image}" alt="${product.name[lang]}" loading="lazy">
-      </div>
-      <div class="product-info">
-        <small>${translations[lang].signature}</small>
-        <h3>${product.name[lang]}</h3>
-        <div class="price">${product.price.toLocaleString("en-US")} ֏</div>
-        <span class="view-link">${translations[lang].discover}</span>
-      </div>
-    </article>
-  `).join("");
+  grid.innerHTML = products.map((product,index)=>{
+    const newPrice = getDiscountedPrice(product.price);
+
+    return `
+      <article class="product-card" onclick="openProduct(${index})">
+        <div class="product-image">
+          <img src="${product.image}" alt="${product.name[lang]}" loading="lazy">
+        </div>
+
+        <div class="product-info">
+          <small>${translations[lang].signature}</small>
+          <h3>${product.name[lang]}</h3>
+
+          <div class="price">
+            <span class="old-price">${product.price.toLocaleString("en-US")} ֏</span>
+            <span class="new-price">${newPrice.toLocaleString("en-US")} ֏</span>
+          </div>
+
+          <span class="view-link">${translations[lang].discover}</span>
+        </div>
+      </article>
+    `;
+  }).join("");
 }
 
 function setLanguage(lang,button){
@@ -952,14 +871,18 @@ function updateModal(){
 
   const product=products[activeProductIndex];
   const lang=currentLanguage;
+  const newPrice=getDiscountedPrice(product.price);
 
   document.getElementById("modalImage").src=product.image;
   document.getElementById("modalImage").alt=product.name[lang];
   document.getElementById("modalType").textContent=translations[lang].signature;
   document.getElementById("modalTitle").textContent=product.name[lang];
   document.getElementById("modalDescription").textContent=product.description[lang];
-  document.getElementById("modalPrice").textContent=
-    product.price.toLocaleString("en-US")+" ֏";
+
+  document.getElementById("modalPrice").innerHTML=`
+    <span class="old-price">${product.price.toLocaleString("en-US")} ֏</span>
+    <span class="new-price">${newPrice.toLocaleString("en-US")} ֏</span>
+  `;
 }
 
 function closeProduct(){
